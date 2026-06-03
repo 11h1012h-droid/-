@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 蓝灯书会</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a2e;
+            --ink-deep: #121220;
+            --parchment: #f5f0e8;
+            --lantern: #2d6a9f;
+            --warm: #c8a45a;
+            --text: #2c2c3a;
+            --text-light: #6b6b7b;
+            --font-serif-cn: "Noto Serif SC", serif;
+            --font-sans-cn: "Noto Sans SC", sans-serif;
+            --font-mono: "JetBrains Mono", monospace;
+            --shadow-subtle: 0 2px 10px rgba(26,26,46,.05);
+            --shadow-card: 0 10px 30px rgba(26,26,46,.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans-cn);
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--parchment);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: rgba(26,26,46,0.86);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            height: 64px;
+        }
+
+        .nav-container {
+            max-width: 1152px;
+            margin: 0 auto;
+            padding: 0 40px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--warm);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif-cn);
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--warm);
+        }
+
+        .logo-title {
+            font-family: var(--font-serif-cn);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: hsla(0,0%,100%,.68);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: hsla(0,0%,100%,.96);
+        }
+
+        main {
+            flex: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            width: 100%;
+        }
+
+        .page-title {
+            font-family: var(--font-serif-cn);
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 32px;
+        }
+
+        .content-section {
+            background: white;
+            border: 1px solid rgba(26,26,46,.08);
+            border-radius: 2px;
+            box-shadow: var(--shadow-subtle);
+            padding: 40px;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-family: var(--font-serif-cn);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-text {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        .content-text p {
+            margin-bottom: 16px;
+        }
+
+        .content-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-box {
+            background: rgba(45,106,159,.05);
+            border-left: 3px solid var(--lantern);
+            padding: 20px;
+            margin: 24px 0;
+            border-radius: 2px;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(26,26,46,.05);
+            border-radius: 2px;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        @media (max-width: 767px) {
+            main { padding: 40px 24px; }
+            .page-title { font-size: 28px; }
+            .content-section { padding: 24px; }
+            .nav-links { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">灯</div>
+                <div class="logo-text">
+                    <span class="logo-title">蓝灯书会</span>
+                    <span class="logo-subtitle">Methods & Minds</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="about.html" class="nav-link active">关于我们</a></li>
+                <li><a href="knowledge.html" class="nav-link">知识库</a></li>
+                <li><a href="index.html" class="nav-link">课程</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <h1 class="page-title">关于我们</h1>
+
+        <div class="content-section">
+            <h2 class="section-title">📘 我们是谁</h2>
+            <div class="content-text">
+                <p>蓝灯书会是一个围绕城市、地方政府行为、社会科学方法论的学习共同体。我们以长期主义的态度，深入阅读经典文献，探讨公共政策背后的经济学逻辑。</p>
+                <p>我们相信，真正的理解来源于对经典文本的细致阅读和对现实问题的持续追问。在这里，每一场讨论都是一次思想的碰撞，每一次阅读都是一次认知的深化。</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">🎯 我们做什么</h2>
+            <div class="content-text">
+                <p><strong>英文文献精读：</strong>精选公共经济学、城市研究、政治经济学领域的经典文献，逐段解读，深入理解作者的论证逻辑与研究方法。</p>
+                <p><strong>中文深度讨论：</strong>以中文为媒介，将抽象的理论与中国的现实情境对接，探讨理论的解释力与适用边界。</p>
+                <p><strong>成果持续沉淀：</strong>讨论成果整理成文字，形成可检索、可引用的知识库，让学习产生累积效应。</p>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>💡 我们的信条：</strong>克制、安静、但对问题保持锋利。我们不追求热闹，只追求深刻。</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">📚 研究方向</h2>
+            <div class="content-text">
+                <p>我们关注的核心议题包括但不限于：</p>
+            </div>
+            <div class="tag-list">
+                <span class="tag">土地财政</span>
+                <span class="tag">地方政府债务</span>
+                <span class="tag">税收归宿</span>
+                <span class="tag">垄断与规制</span>
+                <span class="tag">信息不对称</span>
+                <span class="tag">政治经济学</span>
+                <span class="tag">城市治理</span>
+                <span class="tag">社会科学方法论</span>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

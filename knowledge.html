@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识库 - 蓝灯书会</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a2e;
+            --ink-deep: #121220;
+            --parchment: #f5f0e8;
+            --lantern: #2d6a9f;
+            --warm: #c8a45a;
+            --text: #2c2c3a;
+            --text-light: #6b6b7b;
+            --font-serif-cn: "Noto Serif SC", serif;
+            --font-sans-cn: "Noto Sans SC", sans-serif;
+            --font-mono: "JetBrains Mono", monospace;
+            --shadow-subtle: 0 2px 10px rgba(26,26,46,.05);
+            --shadow-card: 0 10px 30px rgba(26,26,46,.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans-cn);
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--parchment);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: rgba(26,26,46,0.86);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            height: 64px;
+        }
+
+        .nav-container {
+            max-width: 1152px;
+            margin: 0 auto;
+            padding: 0 40px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--warm);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif-cn);
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--warm);
+        }
+
+        .logo-title {
+            font-family: var(--font-serif-cn);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: hsla(0,0%,100%,.68);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: hsla(0,0%,100%,.96);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            width: 100%;
+        }
+
+        .page-title {
+            font-family: var(--font-serif-cn);
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+
+        .page-subtitle {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .category-section {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            font-family: var(--font-serif-cn);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(45,106,159,.2);
+        }
+
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .article-card {
+            background: white;
+            border: 1px solid rgba(26,26,46,.08);
+            border-radius: 2px;
+            box-shadow: var(--shadow-subtle);
+            padding: 24px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .article-card:hover {
+            border-color: var(--lantern);
+            box-shadow: var(--shadow-card);
+            transform: translateY(-2px);
+        }
+
+        .article-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(45,106,159,.08);
+            border-radius: 2px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--lantern);
+            margin-bottom: 12px;
+        }
+
+        .article-title {
+            font-family: var(--font-serif-cn);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .article-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .article-meta {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(26,26,46,.06);
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .coming-soon {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(26,26,46,.02);
+            border-radius: 4px;
+            color: var(--text-light);
+        }
+
+        .coming-soon-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 767px) {
+            main { padding: 40px 24px; }
+            .page-title { font-size: 28px; }
+            .nav-links { gap: 20px; }
+            .article-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">灯</div>
+                <div class="logo-text">
+                    <span class="logo-title">蓝灯书会</span>
+                    <span class="logo-subtitle">Methods & Minds</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="about.html" class="nav-link">关于我们</a></li>
+                <li><a href="knowledge.html" class="nav-link active">知识库</a></li>
+                <li><a href="index.html" class="nav-link">课程</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <h1 class="page-title">知识库</h1>
+        <p class="page-subtitle">讨论成果的沉淀与积累，持续更新中</p>
+
+        <div class="category-section">
+            <h2 class="category-title">📄 土地财政</h2>
+            <div class="article-grid">
+                <div class="article-card">
+                    <span class="article-tag">文献解读</span>
+                    <h3 class="article-title">土地出让收入占地方财政的比例分析</h3>
+                    <p class="article-desc">基于历年统计数据，分析土地财政的规模、结构与演变趋势。</p>
+                    <div class="article-meta">对应课程：第2讲</div>
+                </div>
+
+                <div class="article-card">
+                    <span class="article-tag">课堂讨论</span>
+                    <h3 class="article-title">土地财政的形成逻辑与制度背景</h3>
+                    <p class="article-desc">从分税制改革到土地出让金，理解地方政府土地依赖的制度根源。</p>
+                    <div class="article-meta">对应课程：第2讲</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">📄 政府债务</h2>
+            <div class="article-grid">
+                <div class="article-card">
+                    <span class="article-tag">文献解读</span>
+                    <h3 class="article-title">城投债的运作机制与风险分析</h3>
+                    <p class="article-desc">地方政府融资平台的兴起、运作模式与潜在风险。</p>
+                    <div class="article-meta">对应课程：第3讲</div>
+                </div>
+
+                <div class="article-card">
+                    <span class="article-tag">理论框架</span>
+                    <h3 class="article-title">政府债务与代际公平</h3>
+                    <p class="article-desc">当期举债、未来偿还，政府债务的代际分配问题探讨。</p>
+                    <div class="article-meta">对应课程：第3讲</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">📄 税收归宿</h2>
+            <div class="article-grid">
+                <div class="article-card">
+                    <span class="article-tag">案例分析</span>
+                    <h3 class="article-title">汽油税的负担分配：理论与中国实践</h3>
+                    <p class="article-desc">从供需弹性角度分析税收转嫁，理解"谁真正承担税负"。</p>
+                    <div class="article-meta">对应课程：第4讲</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">📄 信息不对称与规制</h2>
+            <div class="article-grid">
+                <div class="article-card">
+                    <span class="article-tag">案例研究</span>
+                    <h3 class="article-title">支付牌照的市场价值与垄断租金</h3>
+                    <p class="article-desc">市场准入限制如何创造稀缺性，牌照价值的经济分析。</p>
+                    <div class="article-meta">对应课程：第8讲</div>
+                </div>
+
+                <div class="article-card">
+                    <span class="article-tag">理论框架</span>
+                    <h3 class="article-title">垄断拆分的成本收益分析</h3>
+                    <p class="article-desc">反垄断政策的社会福利效应：静态效率与动态创新的权衡。</p>
+                    <div class="article-meta">对应课程：第9讲</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="coming-soon">
+            <div class="coming-soon-icon">📚</div>
+            <p>更多内容持续整理中...</p>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块1：土地财政比例投票 - 课堂互动实验</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a2e;
+            --ink-deep: #121220;
+            --parchment: #f5f0e8;
+            --lantern: #2d6a9f;
+            --warm: #c8a45a;
+            --text: #2c2c3a;
+            --text-light: #6b6b7b;
+            --font-serif-cn: "Noto Serif SC", serif;
+            --font-sans-cn: "Noto Sans SC", sans-serif;
+            --font-mono: "JetBrains Mono", monospace;
+            --shadow-subtle: 0 2px 10px rgba(26,26,46,.05);
+            --shadow-card: 0 10px 30px rgba(26,26,46,.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans-cn);
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--parchment);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 导航栏 */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: rgba(26,26,46,0.86);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            height: 64px;
+        }
+
+        .nav-container {
+            max-width: 1152px;
+            margin: 0 auto;
+            padding: 0 40px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--warm);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif-cn);
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--warm);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-family: var(--font-serif-cn);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .back-link {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.25s;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        /* 主内容 */
+        main {
+            flex: 1;
+            max-width: 1152px;
+            margin: 0 auto;
+            padding: 40px;
+            width: 100%;
+        }
+
+        .breadcrumb {
+            margin-bottom: 24px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .breadcrumb a {
+            color: var(--lantern);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* 模块卡片 */
+        .module-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .module-header {
+            margin-bottom: 32px;
+        }
+
+        .module-number {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(45,106,159,.1);
+            border-radius: 2px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--lantern);
+            margin-bottom: 12px;
+        }
+
+        .module-title {
+            font-family: var(--font-serif-cn);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .module-lecture {
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        /* 卡片 */
+        .card {
+            background: white;
+            border: 1px solid rgba(26,26,46,.08);
+            border-radius: 2px;
+            box-shadow: var(--shadow-subtle);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-family: var(--font-serif-cn);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title-icon {
+            font-size: 20px;
+        }
+
+        .card-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .card-text p {
+            margin-bottom: 12px;
+        }
+
+        .card-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 问题区域 */
+        .question-section {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(26,26,46,.08);
+        }
+
+        .question-title {
+            font-family: var(--font-serif-cn);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 20px;
+        }
+
+        /* 选项 */
+        .options-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .option-item {
+            margin-bottom: 12px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            border: 1px solid rgba(26,26,46,.12);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .option-label:hover {
+            border-color: var(--lantern);
+            background: rgba(45,106,159,.02);
+        }
+
+        .option-label input[type="radio"] {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        .option-text strong {
+            color: var(--ink);
+        }
+
+        /* 按钮 */
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: var(--ink);
+            border: none;
+            border-radius: 2px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.28s ease;
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 统计信息 */
+        .stats-info {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: rgba(45,106,159,.05);
+            border-left: 3px solid var(--lantern);
+            border-radius: 2px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* 提示框 */
+        .note-box {
+            margin-top: 20px;
+            padding: 16px;
+            background: rgba(200,164,90,.08);
+            border-left: 3px solid var(--warm);
+            border-radius: 2px;
+        }
+
+        .note-box p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text);
+            margin: 0;
+        }
+
+        /* 响应式 */
+        @media (max-width: 767px) {
+            main {
+                padding: 24px;
+            }
+
+            .module-title {
+                font-size: 26px;
+            }
+
+            .card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">灯</div>
+                <div class="logo-text">
+                    <span class="logo-title">蓝灯书会</span>
+                    <span class="logo-subtitle">Methods & Minds</span>
+                </div>
+            </a>
+            <div style="display: flex; align-items: center; gap: 32px;">
+                <a href="about.html" class="back-link">关于我们</a>
+                <a href="knowledge.html" class="back-link">知识库</a>
+                <a href="index.html" class="back-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                    返回课程
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main>
+        <div class="breadcrumb">
+            <a href="index.html">课堂互动实验</a> › 模块 1
+        </div>
+
+        <div class="module-container">
+            <div class="module-header">
+                <div class="module-number">模块 1 / 8</div>
+                <h1 class="module-title">土地财政比例投票</h1>
+                <p class="module-lecture">对应课程：第2讲 · 税费是政府收入的全部么？——土地财政与预算外收入</p>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-title-icon">📖</span>
+                    实验背景
+                </h2>
+                <div class="card-text">
+                    <p>土地财政是指地方政府通过出让土地获得收入的行为，包括土地出让金、土地相关的税收等。这种收入形式在中国的地方政府财政中占有重要地位。</p>
+                    <p>理解土地财政的规模，有助于我们认识地方政府对土地收入的依赖程度，以及这种依赖对城市发展、房价、公共服务等方面的影响。</p>
+                </div>
+
+                <div class="question-section">
+                    <h3 class="question-title">📌 核心问题</h3>
+                    <div class="card-text">
+                        <p>根据你的了解或直觉，你认为<strong>中国地方政府土地出让收入占地方财政总收入的比例</strong>大约是多少？</p>
+                    </div>
+
+                    <ul class="options-list">
+                        <li class="option-item">
+                            <label class="option-label">
+                                <input type="radio" name="land_finance" value="A">
+                                <span class="option-text">
+                                    <strong>A. 10%-20%</strong><br>
+                                    土地出让收入只是地方财政的补充，占比不高
+                                </span>
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="option-label">
+                                <input type="radio" name="land_finance" value="B">
+                                <span class="option-text">
+                                    <strong>B. 20%-35%</strong><br>
+                                    土地出让收入有一定重要性，但不是主要来源
+                                </span>
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="option-label">
+                                <input type="radio" name="land_finance" value="C">
+                                <span class="option-text">
+                                    <strong>C. 35%-50%</strong><br>
+                                    土地出让收入是地方财政的重要组成部分
+                                </span>
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="option-label">
+                                <input type="radio" name="land_finance" value="D">
+                                <span class="option-text">
+                                    <strong>D. 50%以上</strong><br>
+                                    土地出让收入是地方财政的主要支柱，高度依赖
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <button class="btn-submit" onclick="submitAnswer()">提交答案</button>
+
+                    <div class="stats-info" id="stats-info">
+                        💡 提交后可查看全班同学的投票结果分布
+                    </div>
+
+                    <!-- 投票结果区域 -->
+                    <div id="results-container" style="display: none; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(26,26,46,.08);">
+                        <h4 style="font-family: var(--font-serif-cn); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                            <span>📊</span> 投票结果
+                        </h4>
+                        <div id="results-list"></div>
+                        <div id="total-count" style="margin-top: 16px; font-size: 14px; color: var(--text-light); text-align: right;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>💡 思考提示：</strong>这个比例在不同年份、不同地区会有差异。你可以参考近年来的新闻报道、学术研究或政府统计数据。提交答案后，我们将一起讨论影响这个比例的因素，以及它对地方政府行为的影响。</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="vote-system.js"></script>
+    <script>
+        // 选项标签映射
+        const optionLabels = {
+            A: '10%-20%',
+            B: '20%-35%',
+            C: '35%-50%',
+            D: '50%以上'
+        };
+
+        // 页面加载时检查是否已投票
+        document.addEventListener('DOMContentLoaded', function() {
+            if (VoteSystem.hasVoted('module1')) {
+                showResults();
+                disableOptions();
+            }
+        });
+
+        function submitAnswer() {
+            const selected = document.querySelector('input[name="land_finance"]:checked');
+            if (!selected) {
+                alert('请选择一个选项后再提交');
+                return;
+            }
+
+            // 提交投票
+            const result = VoteSystem.submit('module1', selected.value);
+
+            if (result.success) {
+                showResults();
+                disableOptions();
+            } else {
+                alert(result.message);
+                showResults();
+                disableOptions();
+            }
+        }
+
+        function disableOptions() {
+            // 禁用所有选项
+            document.querySelectorAll('input[name="land_finance"]').forEach(input => {
+                input.disabled = true;
+            });
+            document.querySelector('.btn-submit').disabled = true;
+            document.querySelector('.btn-submit').textContent = '已提交';
+            document.getElementById('stats-info').style.display = 'none';
+        }
+
+        function showResults() {
+            const stats = VoteSystem.getStats('module1');
+            if (!stats) return;
+
+            const container = document.getElementById('results-container');
+            const list = document.getElementById('results-list');
+            const totalDiv = document.getElementById('total-count');
+
+            // 清空结果列表
+            list.innerHTML = '';
+
+            // 生成每个选项的结果
+            for (const [option, data] of Object.entries(stats.options)) {
+                const isUserChoice = stats.userVoted === option;
+                const percentage = data.percentage;
+
+                const itemHtml = `
+                    <div style="margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <span style="font-size: 14px; font-weight: ${isUserChoice ? '600' : '400'}; color: ${isUserChoice ? 'var(--lantern)' : 'var(--text)'};">
+                                ${optionLabels[option]}
+                                ${isUserChoice ? '<span style="font-size: 12px; margin-left: 4px;">✓ 你的选择</span>' : ''}
+                            </span>
+                            <span style="font-size: 14px; color: var(--text-light);">
+                                ${data.count} 票 · ${percentage}%
+                            </span>
+                        </div>
+                        <div style="height: 8px; background: rgba(26,26,46,.06); border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: ${percentage}%; background: ${isUserChoice ? 'var(--lantern)' : 'var(--ink)'}; border-radius: 4px; transition: width 0.5s ease;"></div>
+                        </div>
+                    </div>
+                `;
+                list.innerHTML += itemHtml;
+            }
+
+            // 显示总投票数
+            totalDiv.textContent = `共 ${stats.total} 人参与投票`;
+
+            // 显示结果容器
+            container.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

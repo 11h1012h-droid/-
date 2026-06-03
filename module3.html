@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块3：体制内驱动力 - 课堂互动实验</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a2e;
+            --parchment: #f5f0e8;
+            --lantern: #2d6a9f;
+            --warm: #c8a45a;
+            --text: #2c2c3a;
+            --text-light: #6b6b7b;
+            --font-serif-cn: "Noto Serif SC", serif;
+            --font-sans-cn: "Noto Sans SC", sans-serif;
+            --font-mono: "JetBrains Mono", monospace;
+            --shadow-subtle: 0 2px 10px rgba(26,26,46,.05);
+            --shadow-card: 0 10px 30px rgba(26,26,46,.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-sans-cn); line-height: 1.6; color: var(--text); background: var(--parchment); min-height: 100vh; display: flex; flex-direction: column; }
+        nav { position: sticky; top: 0; z-index: 60; background: rgba(26,26,46,0.86); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.04); height: 64px; }
+        .nav-container { max-width: 1152px; margin: 0 auto; padding: 0 40px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: white; }
+        .logo-icon { width: 36px; height: 36px; border: 2px solid var(--warm); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif-cn); font-weight: 700; font-size: 18px; color: var(--warm); }
+        .logo-title { font-family: var(--font-serif-cn); font-weight: 700; font-size: 18px; }
+        .logo-subtitle { font-size: 11px; color: rgba(255,255,255,0.6); }
+        .back-link { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: color 0.25s; }
+        .back-link:hover { color: white; }
+        main { flex: 1; max-width: 1152px; margin: 0 auto; padding: 40px; width: 100%; }
+        .breadcrumb { margin-bottom: 24px; font-size: 13px; color: var(--text-light); }
+        .breadcrumb a { color: var(--lantern); text-decoration: none; }
+        .module-container { max-width: 800px; margin: 0 auto; }
+        .module-header { margin-bottom: 32px; }
+        .module-number { display: inline-block; padding: 6px 16px; background: rgba(45,106,159,.1); border-radius: 2px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--lantern); margin-bottom: 12px; }
+        .module-title { font-family: var(--font-serif-cn); font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.3; margin-bottom: 8px; }
+        .module-lecture { font-size: 15px; color: var(--text-light); }
+        .card { background: white; border: 1px solid rgba(26,26,46,.08); border-radius: 2px; box-shadow: var(--shadow-subtle); padding: 32px; margin-bottom: 24px; }
+        .card-title { font-family: var(--font-serif-cn); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .card-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+        .card-text p { margin-bottom: 12px; }
+        .card-text p:last-child { margin-bottom: 0; }
+        .question-section { margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(26,26,46,.08); }
+        .question-title { font-family: var(--font-serif-cn); font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 20px; }
+        .options-list { list-style: none; margin: 20px 0; }
+        .option-item { margin-bottom: 12px; }
+        .option-label { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid rgba(26,26,46,.12); border-radius: 2px; cursor: pointer; transition: all 0.25s ease; }
+        .option-label:hover { border-color: var(--lantern); background: rgba(45,106,159,.02); }
+        .option-label input[type="checkbox"] { margin-top: 3px; width: 18px; height: 18px; cursor: pointer; }
+        .option-text { flex: 1; font-size: 15px; line-height: 1.6; color: var(--text); }
+        .option-text strong { color: var(--ink); }
+        .btn-submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 32px; background: var(--ink); border: none; border-radius: 2px; color: white; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.28s ease; margin-top: 8px; }
+        .btn-submit:hover { transform: translateY(-1px); box-shadow: var(--shadow-card); }
+        .stats-info { margin-top: 16px; padding: 12px 16px; background: rgba(45,106,159,.05); border-left: 3px solid var(--lantern); border-radius: 2px; font-size: 13px; color: var(--text-light); }
+        .note-box { margin-top: 20px; padding: 16px; background: rgba(200,164,90,.08); border-left: 3px solid var(--warm); border-radius: 2px; }
+        .note-box p { font-size: 14px; line-height: 1.6; color: var(--text); margin: 0; }
+        @media (max-width: 767px) { main { padding: 24px; } .module-title { font-size: 26px; } .card { padding: 24px; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">灯</div>
+                <div class="logo-text">
+                    <span class="logo-title">蓝灯书会</span>
+                    <span class="logo-subtitle">Methods & Minds</span>
+                </div>
+            </a>
+            <div style="display: flex; align-items: center; gap: 32px;">
+                <a href="about.html" class="back-link">关于我们</a>
+                <a href="knowledge.html" class="back-link">知识库</a>
+                <a href="index.html" class="back-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                    返回课程
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="breadcrumb"><a href="index.html">课堂互动实验</a> › 模块 3</div>
+        <div class="module-container">
+            <div class="module-header">
+                <div class="module-number">模块 3 / 8</div>
+                <h1 class="module-title">体制内驱动力</h1>
+                <p class="module-lecture">对应课程：第16讲 · 没有笼子的利维坦——国家、暴力与政治的逻辑</p>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title"><span>📖</span>实验背景</h2>
+                <div class="card-text">
+                    <p>人们选择体制内工作的动机是多元的。有人看重稳定性和社会地位，有人追求工作与生活的平衡，也有人受到家庭期望的影响。理解这些驱动因素，有助于我们分析劳动力市场的选择机制。</p>
+                </div>
+
+                <div class="question-section">
+                    <h3 class="question-title">📌 核心问题（多选）</h3>
+                    <div class="card-text">
+                        <p><strong>如果你考虑或选择体制内工作，以下哪些因素对你影响最大？</strong>（可多选）</p>
+                    </div>
+
+                    <ul class="options-list">
+                        <li class="option-item">
+                            <label class="option-label">
+                                <input type="checkbox" name="factors" value="A">
+                                <span class="option-text"><strong>A. 工作稳定性</strong><br>不担心裁员，铁饭碗效应</span>
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="option-label">
+                                <input type="checkbox" name="factors" value="B">
+                                <span class="option-text"><strong>B. 社会地位与认可</strong><br>体制内工作更受尊重，相亲市场优势</span>
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="option-label">
+                                <input type="checkbox" name="factors" value="C">
+                                <span class="option-text"><strong>C. 福利待遇</strong><br>公积金、医疗保险、养老金等福利完善</span>
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="option-label">
+                                <input type="checkbox" name="factors" value="D">
+                                <span class="option-text"><strong>D. 工作压力相对较小</strong><br>工作与生活平衡，加班少</span>
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="option-label">
+                                <input type="checkbox" name="factors" value="E">
+                                <span class="option-text"><strong>E. 家庭期望</strong><br>父母或家人的建议和期望</span>
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="option-label">
+                                <input type="checkbox" name="factors" value="F">
+                                <span class="option-text"><strong>F. 经济环境不确定性</strong><br>经济下行期，私企风险增加</span>
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="option-label">
+                                <input type="checkbox" name="factors" value="G">
+                                <span class="option-text"><strong>G. 职业发展路径清晰</strong><br>晋升机制明确，职业规划可预期</span>
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="option-label">
+                                <input type="checkbox" name="factors" value="H">
+                                <span class="option-text"><strong>H. 其他</strong><br>请在提交后说明</span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <button class="btn-submit" onclick="submitAnswer()">提交答案</button>
+                    <div class="stats-info" id="stats-info">💡 提交后可查看各因素的重要性排名</div>
+
+                    <!-- 投票结果区域 -->
+                    <div id="results-container" style="display: none; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(26,26,46,.08);">
+                        <h4 style="font-family: var(--font-serif-cn); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                            <span>📊</span> 投票结果（多选统计）
+                        </h4>
+                        <p style="font-size: 13px; color: var(--text-light); margin-bottom: 16px;">以下显示每个因素被选择的次数和比例</p>
+                        <div id="results-list"></div>
+                        <div id="total-count" style="margin-top: 16px; font-size: 14px; color: var(--text-light); text-align: right;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>💡 思考提示：</strong>这些因素的重要性在不同群体中可能有差异。我们将对比分析不同背景同学的选择，看看是否存在系统性差异。</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="vote-system.js"></script>
+    <script>
+        const optionLabels = {
+            A: '工作稳定性',
+            B: '社会地位与认可',
+            C: '福利待遇',
+            D: '工作压力相对较小',
+            E: '家庭期望',
+            F: '经济环境不确定性',
+            G: '职业发展路径清晰',
+            H: '其他'
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (VoteSystem.hasVoted('module3')) {
+                showResults();
+                disableOptions();
+            }
+        });
+
+        function submitAnswer() {
+            const selected = document.querySelectorAll('input[name="factors"]:checked');
+            if (selected.length === 0) {
+                alert('请至少选择一个选项后再提交');
+                return;
+            }
+
+            // 多选：提交所有选中的选项
+            const data = VoteSystem.getStats('module3');
+            if (data && !data.userVoted) {
+                // 记录用户已投票
+                const voteData = JSON.parse(localStorage.getItem('course_vote_data'));
+                voteData.userVotes['module3'] = selected[0].value;
+
+                // 增加每个选中选项的计数
+                selected.forEach(checkbox => {
+                    voteData.modules['module3'][checkbox.value]++;
+                });
+
+                localStorage.setItem('course_vote_data', JSON.stringify(voteData));
+            }
+
+            showResults();
+            disableOptions();
+        }
+
+        function disableOptions() {
+            document.querySelectorAll('input[name="factors"]').forEach(input => {
+                input.disabled = true;
+            });
+            document.querySelector('.btn-submit').disabled = true;
+            document.querySelector('.btn-submit').textContent = '已提交';
+            document.getElementById('stats-info').style.display = 'none';
+        }
+
+        function showResults() {
+            const stats = VoteSystem.getStats('module3');
+            if (!stats) return;
+
+            const container = document.getElementById('results-container');
+            const list = document.getElementById('results-list');
+            const totalDiv = document.getElementById('total-count');
+
+            list.innerHTML = '';
+
+            // 按票数排序
+            const sortedOptions = Object.entries(stats.options).sort((a, b) => b[1].count - a[1].count);
+
+            for (const [option, data] of sortedOptions) {
+                const percentage = data.percentage;
+
+                const itemHtml = `
+                    <div style="margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <span style="font-size: 14px; font-weight: 400; color: var(--text);">
+                                ${optionLabels[option]}
+                            </span>
+                            <span style="font-size: 14px; color: var(--text-light);">
+                                ${data.count} 票 · ${percentage}%
+                            </span>
+                        </div>
+                        <div style="height: 8px; background: rgba(26,26,46,.06); border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: ${percentage}%; background: var(--ink); border-radius: 4px; transition: width 0.5s ease;"></div>
+                        </div>
+                    </div>
+                `;
+                list.innerHTML += itemHtml;
+            }
+
+            totalDiv.textContent = `共 ${stats.total} 人参与投票`;
+            container.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
